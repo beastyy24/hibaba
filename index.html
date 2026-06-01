@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Date 💜</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffb6d5, #c084fc);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1 { font-size: 24px; margin-bottom: 20px; }
+        p { font-size: 18px; margin-bottom: 20px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .yes { background: #22c55e; color: white; }
+        .yes:hover { background: #16a34a; transform: scale(1.1); }
+
+        .no { background: #ef4444; color: white; position: relative; }
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin: 15px 0;
+            width: 90%;
+            font-size: 16px;
+        }
+
+        .hidden { display: none; }
+
+        .confirm-btn {
+            background: #9333ea;
+            color: white;
+            width: 100%;
+        }
+
+        .confirm-btn:hover { background: #7e22ce; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- STEP 1: The Invitation -->
+    <div id="step1">
+        <h1>🍜 Pop Mie & Egg Date?</h1>
+        <p>Will you go on a cute lunch/dinner date with me?</p>
+        <div class="btn-container">
+            <button class="yes" onclick="nextStep()">Yes! 😍</button>
+            <button class="no" id="noBtn" onmouseover="moveButton()">No 😢</button>
+        </div>
+    </div>
+
+    <!-- STEP 2: Date Selection (Hidden at start) -->
+    <div id="step2" class="hidden">
+        <h1>Yay! Pick a time 💜</h1>
+        <p>When are you free?</p>
+        <!-- Replace 'your-email@example.com' with your actual email below -->
+        <form action="https://formsubmit.co/bsakiromo01@gmail.com" method="POST">
+            <input type="datetime-local" name="Date and Time" required>
+            <input type="hidden" name="_subject" value="She said YES to the date! 🍜">
+            <input type="hidden" name="_captcha" value="false">
+            <button type="submit" class="confirm-btn">Confirm Date ✨</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Switches from the invite to the date picker
+    function nextStep() {
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+    }
+
+    // Makes the "No" button run away when hovered
+    function moveButton() {
+        const btn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        
+        btn.style.position = 'absolute';
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+</script>
+
+</body>
+</html>
